@@ -268,7 +268,7 @@
         <div class="banner-container">
             <div class="gia-watermark">GIA</div>
             <div class="banner-box">
-                <img src="img/BANNER-01.png" alt="Banner GIA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <img id="gia-banner" src="img/BANNER-01.png" alt="Banner GIA" onerror="if (!this.dataset.triedUpper) { this.dataset.triedUpper = '1'; this.src = 'IMG/BANNER-01.png'; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }">[cite: 3]
                 <span class="banner-placeholder" style="display:none;">[BANNER CON IMAGEN]</span>
             </div>
         </div>
