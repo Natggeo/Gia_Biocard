@@ -128,13 +128,13 @@
         }
 
         .banner-box img.banner-bg {
-            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: calc(100% + 42px);
             height: 100%;
             object-fit: cover;
             object-position: 100% center;
-            transform: translateX(42px) scale(1.06);
-            flex-shrink: 0;
-            position: relative;
             z-index: 1;
         }
 
@@ -143,9 +143,9 @@
             left: 10px;
             top: 50%;
             transform: translateY(-50%);
-            height: 112px;
+            height: 124px;
             width: auto;
-            max-width: 62%;
+            max-width: 68%;
             object-fit: contain;
             z-index: 2;
             pointer-events: none;
@@ -216,11 +216,11 @@
         }
 
         .bio-asset-img {
-            width: 238px;
-            height: 236px;
+            width: 254px;
+            height: 248px;
             object-fit: contain;
             object-position: left top;
-            margin-left: -14px;
+            margin-left: -16px;
             flex-shrink: 0;
             position: relative;
             z-index: 1;
@@ -235,8 +235,8 @@
             color: var(--grafito);
             font-weight: 600;
             text-align: justify;
-            margin-left: -34px;
-            padding-top: 0;
+            margin-left: -40px;
+            padding-top: 2px;
             position: relative;
             z-index: 2;
         }
