@@ -192,7 +192,7 @@
         .bio-content-row {
             display: flex;
             align-items: flex-start;
-            gap: 3px;
+            gap: 0;
             width: 100%;
         }
 
@@ -203,6 +203,8 @@
             object-position: left center;
             margin-left: -14px;
             flex-shrink: 0;
+            position: relative;
+            z-index: 1;
         }
 
         .bio-paragraph {
@@ -214,8 +216,11 @@
             line-height: 1.42;
             color: var(--grafito);
             font-weight: 600;
-            text-align: left;
+            text-align: justify;
+            margin-left: -24px;
             padding-top: 2px;
+            position: relative;
+            z-index: 2;
         }
 
         /* 5. Carrusel de Bootstrap */
