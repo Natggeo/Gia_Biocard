@@ -124,14 +124,31 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            position: relative;
         }
 
-        .banner-box img {
+        .banner-box img.banner-bg {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 92% center;
+            object-position: 100% center;
+            transform: translateX(-14px) scale(1.08);
             flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-overlay-logo {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 108px;
+            width: auto;
+            max-width: 62%;
+            object-fit: contain;
+            z-index: 2;
+            pointer-events: none;
         }
 
         .banner-placeholder {
@@ -184,11 +201,11 @@
         /* 4. Sección Bio e Información */
         .info-section {
             background-color: var(--lavanda-palido);
-            padding: 14px 16px;
+            padding: 12px 16px 8px 16px;
             border-bottom: 2.5px solid var(--grafito);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .bio-content-row {
@@ -199,10 +216,10 @@
         }
 
         .bio-asset-img {
-            width: 222px;
-            height: 236px;
+            width: 210px;
+            height: 212px;
             object-fit: contain;
-            object-position: left center;
+            object-position: left top;
             margin-left: -14px;
             flex-shrink: 0;
             position: relative;
@@ -213,13 +230,13 @@
             flex: 1;
             min-width: 0;
             width: 100%;
-            font-size: 0.98rem;
-            line-height: 1.46;
+            font-size: 0.94rem;
+            line-height: 1.38;
             color: var(--grafito);
             font-weight: 600;
             text-align: justify;
             margin-left: -34px;
-            padding-top: 2px;
+            padding-top: 0;
             position: relative;
             z-index: 2;
         }
@@ -300,10 +317,11 @@
             </div>
         </div>
 
-        <!-- 2. Banner con imagen -->
+        <!-- 2. Banner con imagen y logo superpuesto -->
         <div class="banner-container">
             <div class="banner-box">
-                <img id="gia-banner" src="img/BANNER-01.png" alt="Banner GIA" onerror="if (!this.dataset.triedUpper) { this.dataset.triedUpper = '1'; this.src = 'IMG/BANNER-01.png'; } else { this.style.display='none'; this.nextElementSibling.style.display='block'; }">
+                <img id="gia-banner" class="banner-bg" src="img/BANNER-01.png" alt="Banner GIA" onerror="if (!this.dataset.triedUpper) { this.dataset.triedUpper = '1'; this.src = 'IMG/BANNER-01.png'; } else { this.style.display='none'; this.nextElementSibling.nextElementSibling.style.display='block'; }">
+                <img id="gia-banner-logo" class="banner-overlay-logo" src="IMG/LOGO 0-CAFE.png" alt="GIA Logo Café">
                 <span class="banner-placeholder" style="display:none;">[BANNER CON IMAGEN]</span>
             </div>
         </div>
@@ -436,7 +454,7 @@
             innerContainer.appendChild(itemDiv);
         });
 
-        // Fallback Logo
+        // Fallback Logo Header
         const logoImg = document.getElementById("gia-logo");
         let logoExtIndex = 0;
         const logoExts = [".png", ".jpg", ".svg", ".webp"];
@@ -445,6 +463,17 @@
                 logoImg.src = `IMG/LOGO-03${logoExts[logoExtIndex++]}`;
             } else {
                 logoImg.onerror = null;
+            }
+        };
+
+        // Fallback Logo Banner
+        const bannerLogoImg = document.getElementById("gia-banner-logo");
+        let bannerLogoExtIndex = 0;
+        bannerLogoImg.onerror = () => {
+            if (bannerLogoExtIndex < logoExts.length) {
+                bannerLogoImg.src = `IMG/LOGO 0-CAFE${logoExts[bannerLogoExtIndex++]}`;
+            } else {
+                bannerLogoImg.onerror = null;
             }
         };
     </script>
