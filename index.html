@@ -189,6 +189,20 @@
             object-fit: contain;
         }
 
+        .bio-content-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .bio-asset-img {
+            width: 82px;
+            height: 82px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
         .bio-paragraph {
             font-size: 0.72rem;
             line-height: 1.35;
@@ -284,9 +298,12 @@
                 </div>
             </div>
 
-            <p class="bio-paragraph">
-                Soy una creadora visual apasionada por dar vida a ideas a través de la animación, el arte digital y el desarrollo de experiencias interactivas. Mi enfoque combina la sensibilidad artesanal con el rigor técnico para construir narrativas visuales únicas.
-            </p>
+            <div class="bio-content-row">
+                <img src="IMG/Asset 2.png" alt="Asset 2" class="bio-asset-img">
+                <p class="bio-paragraph">
+                    Soy una creadora visual apasionada por dar vida a ideas a través de la animación, el arte digital y el desarrollo de experiencias interactivas. Mi enfoque combina la sensibilidad artesanal con el rigor técnico para construir narrativas visuales únicas.
+                </p>
+            </div>
         </div>
 
         <!-- Carousel Exacto de Bootstrap -->
